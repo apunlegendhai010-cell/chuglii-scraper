@@ -30,6 +30,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -40,6 +41,12 @@ SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUP
 
 NEWEST_PER_RUN = 8      # the daily flood: keep up with ingest
 OLDEST_PER_RUN = 8      # slow backfill of the existing catalog
+# The DVR ingester re-upserts fresh rows for a while after upload and its
+# writes CLOBBER sprite_url/sprite_mirrors — measured: a rewrite applied at
+# T+40min was reverted before T+48min. Only touch rows older than this so the
+# ingester is done with them; the unprocessed marker re-picks any that slip
+# through anyway (self-healing).
+MIN_AGE_HOURS = float(os.environ.get("SPRITE_SHRINK_MIN_AGE_HOURS", "4"))
 TARGET_WIDTH = 1600     # tiles 400px, displayed animated at ~300px cards
 MIN_SOURCE_WIDTH = 1400 # narrower originals have nothing to gain
 FFMPEG_QSCALE = "7"     # soft video frames in motion — quality loss invisible
@@ -62,18 +69,19 @@ def rest_headers() -> Dict[str, str]:
 
 
 def fetch_batch(order: str, limit: int) -> List[Dict[str, Any]]:
-    """Rows whose sprite is still the DVR-original pixhost upload."""
-    r = httpx.get(
-        REST,
-        params={
-            "select": "id,sprite_url,sprite_mirrors",
-            "sprite_url": "like.*-mp4-sprite.jpg",
-            "order": f"created_at.{order}",
-            "limit": str(limit),
-        },
-        headers=rest_headers(),
-        timeout=30,
-    )
+    """Rows whose sprite is still the DVR-original pixhost upload.
+    The newest pass skips rows younger than MIN_AGE_HOURS: the ingester still
+    owns those and would clobber the rewrite."""
+    params = {
+        "select": "id,sprite_url,sprite_mirrors",
+        "sprite_url": "like.*-mp4-sprite.jpg",
+        "order": f"created_at.{order}",
+        "limit": str(limit),
+    }
+    if order == "desc" and MIN_AGE_HOURS > 0:
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=MIN_AGE_HOURS)
+        params["created_at"] = f"lt.{cutoff.isoformat()}"
+    r = httpx.get(REST, params=params, headers=rest_headers(), timeout=30)
     r.raise_for_status()
     return r.json()
 
@@ -171,18 +179,27 @@ def verify_image(url: str) -> bool:
         return False
 
 
-def update_row(rec_id: str, new_url: str, original_url: str, mirrors: Optional[Dict[str, Any]]) -> None:
+def update_row(rec_id: str, new_url: str, original_url: str, mirrors: Optional[Dict[str, Any]]) -> bool:
+    """Conditional PATCH: only lands if sprite_url is still the original we
+    downloaded, so a concurrent ingester write can never be overwritten by us.
+    Returns False when the row moved underneath us (caller skips; the marker
+    re-picks the row on a later run)."""
     merged = dict(mirrors or {})
     merged.setdefault("PixhostFull", original_url)
     r = httpx.patch(
-        f"{REST}",
-        params={"id": f"eq.{rec_id}"},
+        REST,
+        params={"id": f"eq.{rec_id}", "sprite_url": f"eq.{original_url}"},
         json={"sprite_url": new_url, "sprite_mirrors": merged},
         headers={**rest_headers(), "Prefer": "return=minimal"},
         timeout=30,
     )
+    if r.status_code == 404:
+        print(f"  {rec_id[:8]}: row changed underneath us — skipping (re-picked later)")
+        return False
     if r.status_code not in (200, 204):
         print(f"  UPDATE failed {r.status_code}: {r.text[:150]}")
+        return False
+    return True
 
 
 def process(rec: Dict[str, Any]) -> bool:
@@ -191,7 +208,16 @@ def process(rec: Dict[str, Any]) -> bool:
     if not is_unprocessed_original(url):
         return False
     before = rec.get("sprite_mirrors") or {}
-    already_backup = any(v == url for v in before.values() if isinstance(v, str))
+    # The frontend prefers mirrors.SpriteSmall over sprite_url, so a surviving
+    # mirror keeps the small sheet in use even if a fleet writer reverts
+    # sprite_url. In that case just re-assert sprite_url (conditional PATCH,
+    # no re-upload needed).
+    small_existing = (before.get("SpriteSmall") or "").strip()
+    if small_existing and "pixhost.to" in small_existing:
+        if update_row(rid, small_existing, url, before):
+            print(f"  {rid[:8]}: re-asserted sprite_url from existing SpriteSmall mirror")
+            return True
+        return False
     with tempfile.TemporaryDirectory() as td:
         src = Path(td) / "src.jpg"
         out = Path(td) / "small.jpg"
@@ -217,8 +243,10 @@ def process(rec: Dict[str, Any]) -> bool:
         if not verify_image(new_url):
             print(f"  {rid[:8]}: new URL failed verification")
             return False
-        if not already_backup:
-            update_row(rid, new_url, url, before)
+        after = dict(before)
+        after["SpriteSmall"] = new_url
+        if not update_row(rid, new_url, url, after):
+            return False
         print(f"  {rid[:8]}: {old_size // 1024} KB -> {new_size // 1024} KB  {new_url[:80]}")
         return True
 
