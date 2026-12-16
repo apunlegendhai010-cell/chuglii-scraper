@@ -5,12 +5,12 @@
       "site": "desi49",
       "errors": 0,
       "status": "completed",
-      "upserted": 39,
+      "upserted": 47,
       "last_error": null,
-      "finished_at": "2026-12-13T15:22:07.854695+00:00",
+      "finished_at": "2026-12-15T16:38:54.673929+00:00",
       "items_found": 56,
-      "current_page": 99,
-      "skipped_dead": 17,
+      "current_page": 109,
+      "skipped_dead": 9,
       "pages_crawled": 1,
       "skipped_unresolved": 0
     },
@@ -20,7 +20,7 @@
       "status": "completed",
       "upserted": 0,
       "last_error": null,
-      "finished_at": "2026-12-13T15:22:09.440385+00:00",
+      "finished_at": "2026-12-15T16:38:56.137556+00:00",
       "items_found": 42,
       "current_page": 56,
       "skipped_dead": 42,
@@ -31,11 +31,11 @@
       "site": "spicymms",
       "errors": 0,
       "status": "completed",
-      "upserted": 20,
+      "upserted": 19,
       "last_error": null,
-      "finished_at": "2026-12-13T15:21:51.126589+00:00",
+      "finished_at": "2026-12-15T16:38:38.500696+00:00",
       "items_found": 20,
-      "current_page": 99,
+      "current_page": 109,
       "skipped_dead": 0,
       "pages_crawled": 1,
       "skipped_unresolved": 0
@@ -46,26 +46,21 @@
       "status": "completed",
       "upserted": 20,
       "last_error": null,
-      "finished_at": "2026-12-13T15:22:21.561217+00:00",
+      "finished_at": "2026-12-15T16:39:07.344557+00:00",
       "items_found": 20,
-      "current_page": 99,
+      "current_page": 109,
       "skipped_dead": 0,
       "pages_crawled": 1,
       "skipped_unresolved": 0
     }
   },
   "started_at": "2026-11-26T07:10:50.794371+00:00",
-  "sites_requested": [
-    "spicymms",
-    "desi49",
-    "mydesi",
-    "indianbfclips"
-  ],
-  "updated_at": "2026-12-13T15:22:22.111476+00:00",
+  "sites_requested": [],
+  "updated_at": "2026-12-16T13:36:32.459636+00:00",
   "failed_sites": [],
   "degraded_sites": [],
-  "finished_at": "2026-12-13T15:22:22.111455+00:00",
+  "finished_at": "2026-12-16T13:36:32.459613+00:00",
   "totals": {
-    "upserted": 81
+    "upserted": 0
   }
 }
