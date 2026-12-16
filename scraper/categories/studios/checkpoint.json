@@ -2,22 +2,22 @@
   "total_ingested": 0,
   "madouer:1": {
     "max_pages": 1185,
-    "current_page": 204,
+    "current_page": 208,
     "remaining_pages": 1126
   },
   "madouer:3": {
     "max_pages": 962,
-    "current_page": 203,
+    "current_page": 207,
     "remaining_pages": 918
   },
   "madouer:4": {
-    "max_pages": 295,
-    "current_page": 203,
+    "max_pages": 296,
+    "current_page": 207,
     "remaining_pages": 243
   },
   "madouer:5": {
-    "max_pages": 2391,
-    "current_page": 202,
+    "max_pages": 2393,
+    "current_page": 206,
     "remaining_pages": 2322
   },
   "madouer:6": {
@@ -78,7 +78,7 @@
   },
   "madouer:22": {
     "max_pages": 619,
-    "current_page": 182,
+    "current_page": 185,
     "remaining_pages": 567
   },
   "madouer:31": {
@@ -360,7 +360,7 @@
   },
   "madouhd:cate64": {
     "max_pages": 154,
-    "current_page": 49,
+    "current_page": 51,
     "remaining_pages": 149
   },
   "madouhd:cate65": {
@@ -375,7 +375,7 @@
   },
   "madouhd:cate68": {
     "max_pages": 66,
-    "current_page": 46,
+    "current_page": 48,
     "remaining_pages": 62
   },
   "madouhd:cate69": {
@@ -410,12 +410,12 @@
   },
   "madouhd:cate77": {
     "max_pages": 140,
-    "current_page": 29,
+    "current_page": 30,
     "remaining_pages": 50
   },
   "madouhd:cate79": {
     "max_pages": 50,
-    "current_page": 29,
+    "current_page": 30,
     "remaining_pages": 50
   },
   "madouhd:cate80": {
@@ -520,11 +520,11 @@
   },
   "madouhd:cate102": {
     "max_pages": 50,
-    "current_page": 18,
+    "current_page": 19,
     "remaining_pages": 50
   },
   "madouhd:cate103": {
-    "max_pages": 50,
+    "max_pages": 17,
     "current_page": 18,
     "remaining_pages": 50
   },
@@ -655,7 +655,7 @@
   },
   "madouhd:cate131": {
     "max_pages": 480,
-    "current_page": 12,
+    "current_page": 13,
     "remaining_pages": 50
   },
   "madouhd:cate132": {
@@ -665,7 +665,7 @@
   },
   "madouhd:cate133": {
     "max_pages": 50,
-    "current_page": 11,
+    "current_page": 12,
     "remaining_pages": 50
   },
   "madouhd:cate134": {
@@ -675,17 +675,17 @@
   },
   "madouhd:cate135": {
     "max_pages": 50,
-    "current_page": 12,
+    "current_page": 13,
     "remaining_pages": 50
   },
   "madouhd:cate136": {
     "max_pages": 50,
-    "current_page": 11,
+    "current_page": 12,
     "remaining_pages": 50
   },
   "madouhd:cate137": {
     "max_pages": 50,
-    "current_page": 10,
+    "current_page": 11,
     "remaining_pages": 50
   },
   "madouhd:cate138": {
@@ -700,12 +700,12 @@
   },
   "madouhd:cate141": {
     "max_pages": 50,
-    "current_page": 11,
+    "current_page": 12,
     "remaining_pages": 50
   },
   "madouhd:cate142": {
     "max_pages": 209,
-    "current_page": 11,
+    "current_page": 12,
     "remaining_pages": 50
   },
   "madouhd:cate143": {
@@ -720,7 +720,7 @@
   },
   "madouhd:cate145": {
     "max_pages": 50,
-    "current_page": 10,
+    "current_page": 11,
     "remaining_pages": 50
   },
   "madouhd:cate146": {
@@ -780,12 +780,12 @@
   },
   "madouhd:cate159": {
     "max_pages": 50,
-    "current_page": 10,
+    "current_page": 11,
     "remaining_pages": 50
   },
   "madouhd:cate160": {
     "max_pages": 50,
-    "current_page": 8,
+    "current_page": 9,
     "remaining_pages": 50
   },
   "madouhd:cate161": {
@@ -840,12 +840,12 @@
   },
   "madouhd:cate35": {
     "max_pages": 389,
-    "current_page": 9,
+    "current_page": 10,
     "remaining_pages": 50
   },
   "madouer:2": {
     "max_pages": 4097,
     "current_page": 4
   },
-  "timestamp": "2026-12-16 14:01:05"
+  "timestamp": "2026-12-16 23:03:38"
 }
