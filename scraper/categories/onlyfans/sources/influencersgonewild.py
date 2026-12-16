@@ -1,4 +1,4 @@
-﻿"""
+"""
 Source Scraper for InfluencersGoneWild (https://influencersgonewild.com)
 """
 import re

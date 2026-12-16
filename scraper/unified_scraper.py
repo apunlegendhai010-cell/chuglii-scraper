@@ -1811,33 +1811,32 @@ def run_continuous_daemon(
         if check_head:
             last_head_check = now
 
-        # Deep-first: when the persistent flag is active, grind the archive
-        # backlog BEFORE the regular feed cycle. Previously the grind only ran
-        # AFTER feeds 1-7, so a newly added deep target (e.g. madouhd's 152
-        # zones) was starved behind ~30+ minutes of other feeds every session
-        # - and any session cancelled mid-cycle never reached it at all.
-        try:
-            from scraper.deep_backfill import get_flag, run_deep_backfill
+        # Run Cycle #1 (Page 1 head-checks across all feeds) BEFORE deep backfill
+        # so newly added content on every website is scraped immediately when a
+        # session starts instead of waiting ~70 minutes behind archive backfill.
+        if cycle > 1:
+            try:
+                from scraper.deep_backfill import get_flag, run_deep_backfill
 
-            _flag = get_flag()
-            if _flag.get("active"):
-                _targets = _flag.get("targets") or []
-                log(f"\n[DEEP] Deep backfill ACTIVE for: {', '.join(_targets) or 'none'} - grinding BEFORE feed cycle")
-                run_deep_backfill(
-                    targets=_targets,
-                    deadline=min(
-                        supabase_handoff_deadline - 120,
-                        deep_deadline_for_session(start_time, max_seconds, supabase_handoff_deadline),
-                    ),
-                    chunk_pages=deep_chunk_pages,
-                )
-                if time.time() >= supabase_handoff_deadline - 180:
-                    log("\n[HANDOFF] Deep backfill consumed the session. Exiting cleanly.")
-                    cleanup_orphan_browsers()
-                    _flush_checkpoints()
-                    break
-        except Exception as e:
-            log(f"[!] Deep backfill error: {e}")
+                _flag = get_flag()
+                if _flag.get("active"):
+                    _targets = _flag.get("targets") or []
+                    log(f"\n[DEEP] Deep backfill ACTIVE for: {', '.join(_targets) or 'none'} - grinding BEFORE feed cycle #{cycle}")
+                    run_deep_backfill(
+                        targets=_targets,
+                        deadline=min(
+                            supabase_handoff_deadline - 120,
+                            deep_deadline_for_session(start_time, max_seconds, supabase_handoff_deadline),
+                        ),
+                        chunk_pages=deep_chunk_pages,
+                    )
+                    if time.time() >= supabase_handoff_deadline - 180:
+                        log("\n[HANDOFF] Deep backfill consumed the session. Exiting cleanly.")
+                        cleanup_orphan_browsers()
+                        _flush_checkpoints()
+                        break
+            except Exception as e:
+                log(f"[!] Deep backfill error: {e}")
 
         elapsed = time.time() - start_time
         remaining = max_seconds - elapsed
