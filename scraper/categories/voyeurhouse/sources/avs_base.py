@@ -352,7 +352,7 @@ def resolve_stream(embed_url: str, referer: str, depth: int = 6) -> Tuple[str, s
             iframes = re.findall(r"<iframe\b[^>]*\bsrc=[\"']([^\"']+)[\"']", scan_html, re.I | re.S)
         iframes = [
             f for f in iframes
-            if f and "a-ads" not in f and "google" not in f and "doubleclick" not in f
+            if f and "rlct.php" not in f and "a-ads" not in f and "google" not in f and "doubleclick" not in f
         ]
         if not iframes:
             return "", final_url, False
@@ -525,7 +525,7 @@ def enrich_detail(card: Dict[str, Any], base_url: str, default_category: str) ->
 
     frames = [
         f for f in frames
-        if f and "a-ads" not in f and "google" not in f and "doubleclick" not in f
+        if f and "rlct.php" not in f and "a-ads" not in f and "google" not in f and "doubleclick" not in f
     ]
     embed_url = absolute(frames[0], final_url) if frames else ""
     card["embed_url"] = embed_url
