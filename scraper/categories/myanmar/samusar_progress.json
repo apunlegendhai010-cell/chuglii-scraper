@@ -2,8 +2,8 @@
   "status": "completed",
   "site": "samusar",
   "started_at": "2026-11-26T08:27:17.642375+00:00",
-  "updated_at": "2026-12-17T13:16:37.272292+00:00",
-  "current_page": 232,
+  "updated_at": "2026-12-17T18:11:53.857385+00:00",
+  "current_page": 237,
   "pages_crawled": 1,
   "items_found": 24,
   "upserted": 24,
@@ -11,6 +11,6 @@
   "skipped_unresolved": 0,
   "errors": 0,
   "last_error": null,
-  "finished_at": "2026-12-17T13:16:37.272270+00:00",
-  "total_ingested": 5246
+  "finished_at": "2026-12-17T18:11:53.857366+00:00",
+  "total_ingested": 5366
 }
