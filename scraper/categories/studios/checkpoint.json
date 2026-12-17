@@ -2,22 +2,22 @@
   "total_ingested": 0,
   "madouer:1": {
     "max_pages": 1185,
-    "current_page": 208,
+    "current_page": 214,
     "remaining_pages": 1126
   },
   "madouer:3": {
     "max_pages": 962,
-    "current_page": 207,
+    "current_page": 213,
     "remaining_pages": 918
   },
   "madouer:4": {
     "max_pages": 296,
-    "current_page": 207,
+    "current_page": 213,
     "remaining_pages": 243
   },
   "madouer:5": {
     "max_pages": 2393,
-    "current_page": 206,
+    "current_page": 212,
     "remaining_pages": 2322
   },
   "madouer:6": {
@@ -78,7 +78,7 @@
   },
   "madouer:22": {
     "max_pages": 619,
-    "current_page": 185,
+    "current_page": 190,
     "remaining_pages": 567
   },
   "madouer:31": {
@@ -359,7 +359,7 @@
     "remaining_pages": 44
   },
   "madouhd:cate64": {
-    "max_pages": 154,
+    "max_pages": 50,
     "current_page": 51,
     "remaining_pages": 149
   },
@@ -375,7 +375,7 @@
   },
   "madouhd:cate68": {
     "max_pages": 66,
-    "current_page": 48,
+    "current_page": 51,
     "remaining_pages": 62
   },
   "madouhd:cate69": {
@@ -410,12 +410,12 @@
   },
   "madouhd:cate77": {
     "max_pages": 140,
-    "current_page": 30,
+    "current_page": 33,
     "remaining_pages": 50
   },
   "madouhd:cate79": {
-    "max_pages": 50,
-    "current_page": 30,
+    "max_pages": 30,
+    "current_page": 31,
     "remaining_pages": 50
   },
   "madouhd:cate80": {
@@ -520,7 +520,7 @@
   },
   "madouhd:cate102": {
     "max_pages": 50,
-    "current_page": 19,
+    "current_page": 20,
     "remaining_pages": 50
   },
   "madouhd:cate103": {
@@ -540,7 +540,7 @@
   },
   "madouhd:cate106": {
     "max_pages": 50,
-    "current_page": 13,
+    "current_page": 14,
     "remaining_pages": 50
   },
   "madouhd:cate107": {
@@ -550,7 +550,7 @@
   },
   "madouhd:cate108": {
     "max_pages": 50,
-    "current_page": 13,
+    "current_page": 14,
     "remaining_pages": 50
   },
   "madouhd:cate109": {
@@ -847,5 +847,5 @@
     "max_pages": 4097,
     "current_page": 4
   },
-  "timestamp": "2026-12-16 23:03:38"
+  "timestamp": "2026-12-17 04:03:56"
 }
