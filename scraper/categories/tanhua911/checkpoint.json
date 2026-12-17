@@ -2,31 +2,32 @@
   "total_ingested": 0,
   "tanhua911:tanhua-shipin": {
     "max_pages": 735,
-    "current_page": 177
+    "current_page": 183
   },
   "tanhua911:zipai-toupai": {
     "max_pages": 773,
-    "current_page": 176
+    "current_page": 182
   },
   "tanhua911:mote-sipai": {
     "max_pages": 228,
-    "current_page": 176
+    "current_page": 182
   },
   "tanhua911:yanzhi-dingshe": {
-    "max_pages": 193,
-    "current_page": 176
+    "max_pages": 180,
+    "current_page": 181,
+    "catalog_completed": true
   },
   "tanhua911:wangbao-chigua": {
     "max_pages": 184,
-    "current_page": 175
+    "current_page": 181
   },
   "tanhua911:jiudian-shexiangtou": {
     "max_pages": 177,
-    "current_page": 174
+    "current_page": 178
   },
   "tanhua911:sm-tiaojiao": {
-    "max_pages": 167,
-    "current_page": 164
+    "max_pages": 169,
+    "current_page": 170
   },
   "tanhua911:luoliao": {
     "max_pages": 144,
@@ -34,8 +35,9 @@
     "catalog_completed": true
   },
   "tanhua911:zhibo-luping": {
-    "max_pages": 155,
-    "current_page": 154
+    "max_pages": 154,
+    "current_page": 155,
+    "catalog_completed": true
   },
   "tanhua911:zhifu-youhuo": {
     "max_pages": 141,
@@ -66,5 +68,5 @@
     "max_pages": 31,
     "current_page": 32
   },
-  "timestamp": "2026-12-17 18:32:32"
+  "timestamp": "2026-12-17 22:47:33"
 }
