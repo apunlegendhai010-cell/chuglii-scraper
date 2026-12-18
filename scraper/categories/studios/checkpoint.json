@@ -2,22 +2,22 @@
   "total_ingested": 0,
   "madouer:1": {
     "max_pages": 1186,
-    "current_page": 234,
+    "current_page": 239,
     "remaining_pages": 1126
   },
   "madouer:3": {
     "max_pages": 962,
-    "current_page": 233,
+    "current_page": 238,
     "remaining_pages": 918
   },
   "madouer:4": {
     "max_pages": 297,
-    "current_page": 233,
+    "current_page": 238,
     "remaining_pages": 243
   },
   "madouer:5": {
     "max_pages": 2396,
-    "current_page": 232,
+    "current_page": 237,
     "remaining_pages": 2322
   },
   "madouer:6": {
@@ -78,7 +78,7 @@
   },
   "madouer:22": {
     "max_pages": 620,
-    "current_page": 209,
+    "current_page": 213,
     "remaining_pages": 567
   },
   "madouer:31": {
@@ -410,7 +410,7 @@
   },
   "madouhd:cate77": {
     "max_pages": 140,
-    "current_page": 43,
+    "current_page": 44,
     "remaining_pages": 50
   },
   "madouhd:cate79": {
@@ -655,7 +655,7 @@
   },
   "madouhd:cate131": {
     "max_pages": 480,
-    "current_page": 19,
+    "current_page": 20,
     "remaining_pages": 50
   },
   "madouhd:cate132": {
@@ -680,7 +680,7 @@
   },
   "madouhd:cate136": {
     "max_pages": 50,
-    "current_page": 18,
+    "current_page": 19,
     "remaining_pages": 50
   },
   "madouhd:cate137": {
@@ -700,12 +700,12 @@
   },
   "madouhd:cate141": {
     "max_pages": 50,
-    "current_page": 19,
+    "current_page": 20,
     "remaining_pages": 50
   },
   "madouhd:cate142": {
     "max_pages": 209,
-    "current_page": 18,
+    "current_page": 19,
     "remaining_pages": 50
   },
   "madouhd:cate143": {
@@ -780,7 +780,7 @@
   },
   "madouhd:cate159": {
     "max_pages": 50,
-    "current_page": 15,
+    "current_page": 16,
     "remaining_pages": 50
   },
   "madouhd:cate160": {
@@ -840,12 +840,12 @@
   },
   "madouhd:cate35": {
     "max_pages": 389,
-    "current_page": 13,
+    "current_page": 14,
     "remaining_pages": 50
   },
   "madouer:2": {
     "max_pages": 4097,
     "current_page": 4
   },
-  "timestamp": "2026-12-17 23:35:44"
+  "timestamp": "2026-12-18 04:30:38"
 }
